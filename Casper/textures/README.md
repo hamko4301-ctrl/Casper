@@ -1,11 +1,21 @@
-# Texture assets
+# Texture and material assets
 
-The active mod requires these original PAA files from the supplied archive:
+Binary PAA and RVMAT files are local assets and are not included in this source-only repository.
 
-- `100/100.paa`
-- `200/200.paa`
-- `shelf/shelf.paa`
+## Configured case texture/material paths
 
-Textures for variants 400–1000 are present in the archive but are not used in the current mod scope.
+- `Data/Case_mini_BaseColor.100.paa` and `Data/case_mini_BaseColor.100.rvmat`
+- `Data/Case_mini_BaseColor.200.paa` and `Data/case_mini_BaseColor.200.rvmat`
+- `Data/Case_mini_BaseColor.400.paa` and `Data/case_mini_BaseColor.400.rvmat`
+- `Data/Case_mini_BaseColor.600.paa` and `Data/case_mini_BaseColor.600.rvmat`
+- `Data/Case_mini_BaseColor.800.paa` and `Data/case_mini_BaseColor.800.rvmat`
+- `Data/Case_mini_BaseColor.1000.paa` and `Data/case_mini_BaseColor.1000.rvmat`
 
-Both active case P3D files also refer to `p:\\moda\\casper\\data\\case_mini_basecolor.200.paa`. This extra texture is not included in the supplied archive; inspect its material use in Object Builder and obtain the source file or intentionally remap/remove that reference before building.
+Each case has its own `camo` selection and its own PAA/RVMAT config entry. The selection must exist in the corresponding P3D.
+
+## Shelf texture/material
+
+- `Data/shelf.paa`
+- `Data/shelf.rvmat`
+
+Check exact file-name casing and verify every RVMAT texture stage points to the intended PAA. Do not substitute unrelated assets for missing source textures. Rebuild the affected P3D/PAA/RVMAT resources with DayZ Tools after local inspection.
