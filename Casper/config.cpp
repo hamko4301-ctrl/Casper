@@ -5,7 +5,7 @@ class CfgPatches
         units[] = {"Casper_100", "Casper_200", "Casper_400", "Casper_600", "Casper_800", "Casper_1000", "CasperShelf"};
         weapons[] = {};
         requiredVersion = 0.1;
-        requiredAddons[] = {"DZ_Data", "DZ_Gear_Containers"};
+        requiredAddons[] = {"DZ_Data", "DZ_Characters", "DZ_Gear_Containers"};
     };
 };
 
@@ -62,21 +62,20 @@ class CfgNonAIVehicles
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot1";
-        model = "\\Casper\\Model\\100\\100.p3d";
+        model = "\\Casper\\Model\\proxy\\proxy.100.p3d";
     };
 
     class ProxyCasperShelfSlot2: ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot2";
-        model = "\\Casper\\Model\\200\\200.p3d";
+        model = "\\Casper\\Model\\proxy\\proxy.200.p3d";
     };
 };
 
 class CfgVehicles
 {
     class Container_Base;
-    class SurvivorBase;
 
     class SurvivorBase
     {
