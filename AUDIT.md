@@ -3,7 +3,7 @@
 ## Registered items
 - Six cases: `Casper_100`, `Casper_200`, `Casper_400`, `Casper_600`, `Casper_800`, `Casper_1000`.
 - Cargo grids: 20×5, 20×10, 20×20, 20×30, 20×40 and 20×50.
-- Portable deployment item: `CasperShelfKit`, using the vanilla wooden case model.
+- Portable deployment item: `CasperShelfKit`, using the vanilla `Protector_Case.p3d` handheld model and `projectionTypename = "CasperShelf"`.
 - Installed structure: `CasperShelf`.
 
 ## Player slot
