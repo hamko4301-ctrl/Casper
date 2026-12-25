@@ -121,29 +121,36 @@ class CasperShelfKit : KitBase
         if (!g_Game || !g_Game.IsServer())
             return;
 
-        CasperShelf shelf = CasperShelf.Cast(g_Game.CreateObjectEx("CasperShelf", GetPosition(), ECE_PLACE_ON_SURFACE));
+        // Create the real shelf directly at the final hologram transform.
+        CasperShelf shelf = CasperShelf.Cast(g_Game.CreateObjectEx("CasperShelf", position, ECE_PLACE_ON_SURFACE));
         if (shelf)
         {
             shelf.SetPosition(position);
             shelf.SetOrientation(orientation);
-            HideAllSelections();
-        }
-        else
-        {
-            // ActionDeployObject consumes KitBase after a completed placement.
-            // Restore a replacement kit if the shelf entity could not be spawned.
-            ItemBase replacementKit = ItemBase.Cast(g_Game.CreateObjectEx("CasperShelfKit", position, ECE_PLACE_ON_SURFACE));
-            if (replacementKit)
-            {
-                replacementKit.SetPosition(position);
-                replacementKit.SetOrientation(orientation);
-            }
 
-            Print("[Casper] ERROR: shelf creation failed; attempted to restore the kit.");
+            // ActionDeployObject consumes a KitBase after successful placement.
+            HideAllSelections();
+            return;
         }
+
+        // If object creation fails, restore a kit; the original deployed kit
+        // will be removed by the standard KitBase deployment action.
+        EntityAI replacementKit = null;
+        if (player)
+            replacementKit = player.GetInventory().CreateInInventory("CasperShelfKit");
+
+        if (!replacementKit)
+            replacementKit = g_Game.CreateObjectEx("CasperShelfKit", position, ECE_PLACE_ON_SURFACE);
+
+        if (replacementKit)
+        {
+            replacementKit.SetPosition(position);
+            replacementKit.SetOrientation(orientation);
+        }
+
+        Print("[Casper] ERROR: failed to create CasperShelf; attempted to restore CasperShelfKit.");
     }
 }
-
 // ============================================================================
 // DISMANTLE ACTION — only available when all 14 attachment slots are empty.
 // ============================================================================
