@@ -15,6 +15,7 @@
 - The character slot name is `Case`; no character-model proxy is registered, matching the requirement that the attached case not render on the survivor model.
 - The shelf exposes exactly two attachment slots.
 - Shelf attachment validation accepts the two active case classes (through their shared base class) and rejects other items.
+- The shelf rejects all Cargo insertion and saved Cargo loading, so ordinary items can only be placed in its two attachment slots.
 - Cargo rules reject nested Casper cases and the shelf.
 - Script class braces are balanced and every active configured scripted entity has a matching script class declaration.
 
