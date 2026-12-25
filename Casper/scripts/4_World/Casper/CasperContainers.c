@@ -16,7 +16,7 @@ class Casper_100 : Container_Base
             return false;
 
         // A Casper case cannot be placed inside another Casper case or the shelf.
-        if (parent && (parent.IsInherited(Casper_100) || parent.IsInherited(CasperShelf)))
+        if (parent && (parent.IsInherited(Casper_100) || parent.GetType() == "CasperShelf"))
             return false;
 
         return true;
@@ -28,7 +28,7 @@ class Casper_100 : Container_Base
             return false;
 
         // Do not allow any Casper case or shelf to be stored inside this case.
-        if (item && (item.IsInherited(Casper_100) || item.IsInherited(CasperShelf)))
+        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
             return false;
 
         return true;
@@ -40,7 +40,7 @@ class Casper_100 : Container_Base
             return false;
 
         // Apply the same restriction when the game restores saved cargo.
-        if (item && (item.IsInherited(Casper_100) || item.IsInherited(CasperShelf)))
+        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
             return false;
 
         return true;
@@ -77,7 +77,7 @@ class CasperShelf : Container_Base
             return false;
 
         // The shelf itself cannot be put into a Casper case or another shelf.
-        if (parent && (parent.IsInherited(Casper_100) || parent.IsInherited(CasperShelf)))
+        if (parent && (parent.IsInherited(Casper_100) || parent.GetType() == "CasperShelf"))
             return false;
 
         return true;
@@ -89,7 +89,7 @@ class CasperShelf : Container_Base
             return false;
 
         // Cases go into the two shelf attachment slots, never into shelf cargo.
-        if (item && (item.IsInherited(Casper_100) || item.IsInherited(CasperShelf)))
+        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
             return false;
 
         return true;
@@ -100,7 +100,7 @@ class CasperShelf : Container_Base
         if (!super.CanLoadItemIntoCargo(item))
             return false;
 
-        if (item && (item.IsInherited(Casper_100) || item.IsInherited(CasperShelf)))
+        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
             return false;
 
         return true;
