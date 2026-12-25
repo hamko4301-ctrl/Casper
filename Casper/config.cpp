@@ -175,98 +175,98 @@ class CfgNonAIVehicles
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot01";
-        model = "Casper\\proxy\\slot01.p3d";
+        model = "Casper\proxy\slot01.p3d";
     };
 
     class ProxyCasperShelfSlot02 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot02";
-        model = "Casper\\proxy\\slot02.p3d";
+        model = "Casper\proxy\slot02.p3d";
     };
 
     class ProxyCasperShelfSlot03 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot03";
-        model = "Casper\\proxy\\slot03.p3d";
+        model = "Casper\proxy\slot03.p3d";
     };
 
     class ProxyCasperShelfSlot04 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot04";
-        model = "Casper\\proxy\\slot04.p3d";
+        model = "Casper\proxy\slot04.p3d";
     };
 
     class ProxyCasperShelfSlot05 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot05";
-        model = "Casper\\proxy\\slot05.p3d";
+        model = "Casper\proxy\slot05.p3d";
     };
 
     class ProxyCasperShelfSlot06 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot06";
-        model = "Casper\\proxy\\slot06.p3d";
+        model = "Casper\proxy\slot06.p3d";
     };
 
     class ProxyCasperShelfSlot07 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot07";
-        model = "Casper\\proxy\\slot07.p3d";
+        model = "Casper\proxy\slot07.p3d";
     };
 
     class ProxyCasperShelfSlot08 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot08";
-        model = "Casper\\proxy\\slot08.p3d";
+        model = "Casper\proxy\slot08.p3d";
     };
 
     class ProxyCasperShelfSlot09 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot09";
-        model = "Casper\\proxy\\slot09.p3d";
+        model = "Casper\proxy\slot09.p3d";
     };
 
     class ProxyCasperShelfSlot10 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot10";
-        model = "Casper\\proxy\\slot10.p3d";
+        model = "Casper\proxy\slot10.p3d";
     };
 
     class ProxyCasperShelfSlot11 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot11";
-        model = "Casper\\proxy\\slot11.p3d";
+        model = "Casper\proxy\slot11.p3d";
     };
 
     class ProxyCasperShelfSlot12 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot12";
-        model = "Casper\\proxy\\slot12.p3d";
+        model = "Casper\proxy\slot12.p3d";
     };
 
     class ProxyCasperShelfSlot13 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot13";
-        model = "Casper\\proxy\\slot13.p3d";
+        model = "Casper\proxy\slot13.p3d";
     };
 
     class ProxyCasperShelfSlot14 : ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot14";
-        model = "Casper\\proxy\\slot14.p3d";
+        model = "Casper\proxy\slot14.p3d";
     };
 };
 
@@ -297,7 +297,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 100";
         descriptionShort = "Кейс Casper на 100 слотов";
-        model = "Casper\\model\\Casper_Case_100.p3d";
+        model = "Casper\model\Casper_Case_100.p3d";
 
         weight = 0;
         itemSize[] = {2, 2};
@@ -328,8 +328,8 @@ class CfgVehicles
         soundImpactType = "metal";
 
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"Casper\\Data\\Case_mini_BaseColor.100.paa"};
-        hiddenSelectionsMaterials[] = {"Casper\\Data\\case_mini_BaseColor.100.rvmat"};
+        hiddenSelectionsTextures[] = {"Casper\Data\Case_mini_BaseColor.100.paa"};
+        hiddenSelectionsMaterials[] = {"Casper\Data\case_mini_BaseColor.100.rvmat"};
 
         class AnimEvents
         {
@@ -347,7 +347,7 @@ class CfgVehicles
                     id = 797;
                 };
             };
-        }
+        };
     };
 
     class Casper_200 : Container_Base
@@ -355,7 +355,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 200";
         descriptionShort = "Кейс Casper на 200 слотов";
-        model = "Casper\\model\\Casper_Case_200.p3d";
+        model = "Casper\model\Casper_Case_200.p3d";
 
         weight = 0;
         itemSize[] = {2, 2};
@@ -386,8 +386,8 @@ class CfgVehicles
         soundImpactType = "metal";
 
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"Casper\\Data\\Case_mini_BaseColor.200.paa"};
-        hiddenSelectionsMaterials[] = {"Casper\\Data\\case_mini_BaseColor.200.rvmat"};
+        hiddenSelectionsTextures[] = {"Casper\Data\Case_mini_BaseColor.200.paa"};
+        hiddenSelectionsMaterials[] = {"Casper\Data\case_mini_BaseColor.200.rvmat"};
 
         class AnimEvents
         {
@@ -405,7 +405,7 @@ class CfgVehicles
                     id = 797;
                 };
             };
-        }
+        };
     };
 
     class Casper_400 : Container_Base
@@ -413,7 +413,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 400";
         descriptionShort = "Кейс Casper на 400 слотов";
-        model = "Casper\\model\\Casper_Case_400.p3d";
+        model = "Casper\model\Casper_Case_400.p3d";
 
         weight = 0;
         itemSize[] = {2, 2};
@@ -444,8 +444,8 @@ class CfgVehicles
         soundImpactType = "metal";
 
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"Casper\\Data\\Case_mini_BaseColor.400.paa"};
-        hiddenSelectionsMaterials[] = {"Casper\\Data\\case_mini_BaseColor.400.rvmat"};
+        hiddenSelectionsTextures[] = {"Casper\Data\Case_mini_BaseColor.400.paa"};
+        hiddenSelectionsMaterials[] = {"Casper\Data\case_mini_BaseColor.400.rvmat"};
 
         class AnimEvents
         {
@@ -463,7 +463,7 @@ class CfgVehicles
                     id = 797;
                 };
             };
-        }
+        };
     };
 
     class Casper_600 : Container_Base
@@ -471,7 +471,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 600";
         descriptionShort = "Кейс Casper на 600 слотов";
-        model = "Casper\\model\\Casper_Case_600.p3d";
+        model = "Casper\model\Casper_Case_600.p3d";
 
         weight = 0;
         itemSize[] = {2, 2};
@@ -502,8 +502,8 @@ class CfgVehicles
         soundImpactType = "metal";
 
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"Casper\\Data\\Case_mini_BaseColor.600.paa"};
-        hiddenSelectionsMaterials[] = {"Casper\\Data\\case_mini_BaseColor.600.rvmat"};
+        hiddenSelectionsTextures[] = {"Casper\Data\Case_mini_BaseColor.600.paa"};
+        hiddenSelectionsMaterials[] = {"Casper\Data\case_mini_BaseColor.600.rvmat"};
 
         class AnimEvents
         {
@@ -521,7 +521,7 @@ class CfgVehicles
                     id = 797;
                 };
             };
-        }
+        };
     };
 
     class Casper_800 : Container_Base
@@ -529,7 +529,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 800";
         descriptionShort = "Кейс Casper на 800 слотов";
-        model = "Casper\\model\\Casper_Case_800.p3d";
+        model = "Casper\model\Casper_Case_800.p3d";
 
         weight = 0;
         itemSize[] = {2, 2};
@@ -560,8 +560,8 @@ class CfgVehicles
         soundImpactType = "metal";
 
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"Casper\\Data\\Case_mini_BaseColor.800.paa"};
-        hiddenSelectionsMaterials[] = {"Casper\\Data\\case_mini_BaseColor.800.rvmat"};
+        hiddenSelectionsTextures[] = {"Casper\Data\Case_mini_BaseColor.800.paa"};
+        hiddenSelectionsMaterials[] = {"Casper\Data\case_mini_BaseColor.800.rvmat"};
 
         class AnimEvents
         {
@@ -579,7 +579,7 @@ class CfgVehicles
                     id = 797;
                 };
             };
-        }
+        };
     };
 
     class Casper_1000 : Container_Base
@@ -587,7 +587,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 1000";
         descriptionShort = "Кейс Casper на 1000 слотов";
-        model = "Casper\\model\\Casper_Case_1000.p3d";
+        model = "Casper\model\Casper_Case_1000.p3d";
 
         weight = 0;
         itemSize[] = {2, 2};
@@ -618,8 +618,8 @@ class CfgVehicles
         soundImpactType = "metal";
 
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"Casper\\Data\\Case_mini_BaseColor.1000.paa"};
-        hiddenSelectionsMaterials[] = {"Casper\\Data\\case_mini_BaseColor.1000.rvmat"};
+        hiddenSelectionsTextures[] = {"Casper\Data\Case_mini_BaseColor.1000.paa"};
+        hiddenSelectionsMaterials[] = {"Casper\Data\case_mini_BaseColor.1000.rvmat"};
 
         class AnimEvents
         {
@@ -637,7 +637,7 @@ class CfgVehicles
                     id = 797;
                 };
             };
-        }
+        };
     };
 
     // ==================================================
@@ -651,9 +651,9 @@ class CfgVehicles
         scope = 2;
         displayName = "Комплект шкафа Casper";
         descriptionShort = "Комплект для установки шкафа Casper";
-        model = "\\DZ\\gear\\camping\\wooden_case.p3d";
+        model = "\DZ\gear\camping\wooden_case.p3d";
         hologramMaterial = "wooden_case";
-        hologramMaterialPath = "dz\\gear\\camping\\data";
+        hologramMaterialPath = "dz\gear\camping\data";
         slopeTolerance = 0.4;
         yawPitchRollLimit[] = {45, 45, 45};
         rotationFlags = 2;
@@ -670,7 +670,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Shelf";
         descriptionShort = "Шкаф для хранения 14 кейсов";
-        model = "Casper\\model\\Shelf.p3d";
+        model = "Casper\model\Shelf.p3d";
         weight = 0;
         varWetMin = 0;
         varWetMax = 0;
@@ -694,7 +694,7 @@ class CfgVehicles
         };
 
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"Casper\\Data\\shelf.paa"};
-        hiddenSelectionsMaterials[] = {"Casper\\Data\\shelf.rvmat"};
+        hiddenSelectionsTextures[] = {"Casper\Data\shelf.paa"};
+        hiddenSelectionsMaterials[] = {"Casper\Data\shelf.rvmat"};
     };
 };
