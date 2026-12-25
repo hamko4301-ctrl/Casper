@@ -32,14 +32,14 @@ class CfgNonAIVehicles
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot1";
-        model = "\\Casper\\Model\\proxy\\proxy.100.p3d";
+        model = "\Casper\Model\proxy\proxy.100.p3d";
     };
 
     class ProxyCasperShelfSlot2: ProxyAttachment
     {
         scope = 2;
         inventorySlot = "CasperShelfSlot2";
-        model = "\\Casper\\Model\\proxy\\proxy.200.p3d";
+        model = "\Casper\Model\proxy\proxy.200.p3d";
     };
 };
 
@@ -52,7 +52,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Shelf";
         descriptionShort = "Storage shelf for two Casper cases.";
-        model = "\\Casper\\Model\\shelf\\Shelf.p3d";
+        model = "\Casper\Model\shelf\Shelf.p3d";
         attachments[] =
         {
             "CasperShelfSlot1",
