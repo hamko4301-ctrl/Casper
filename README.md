@@ -30,7 +30,7 @@ The `Case` slot is registered in `CfgSlots`, added to `SurvivorBase.attachments[
 
 `CasperShelfKit` is the portable deployment item and uses the vanilla handheld protective case model `\DZ\gear\containers\Protector_Case.p3d`. Its `projectionTypename = "CasperShelf"` makes the placement hologram display the actual shelf instead of looking for a missing `CasperShelfKitPlacing` class.
 
-The 4_World script uses vanilla `KitBase` placement, creates `CasperShelf` at the hologram's final position and orientation, and hides the kit so the standard deploy action consumes it. A timed `Разобрать шкаф Casper` action returns a new kit to the player's inventory, or drops it beside the shelf if the inventory is full.
+The 4_World script registers the six cases and `CasperShelfKit` with the vanilla `SmallProtectorCase` in-hands workspace/IK profile (`player_main_1h.asi` + `protector_case.anm`). It uses vanilla `KitBase` placement, creates `CasperShelf` at the hologram's final position and orientation, and hides the kit so the standard deploy action consumes it. A timed `Разобрать шкаф Casper` action returns a new kit to the player's inventory, or drops it beside the shelf if the inventory is full.
 
 ## PBO source layout
 
