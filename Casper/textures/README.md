@@ -10,4 +10,4 @@ Copy the original PAA files from the supplied archive into this directory withou
 - `1000/1000.paa`
 - `shelf/shelf.paa`
 
-The original texture binaries are not included in this source-only commit. Keep the folder names and file names exactly as referenced by the corresponding P3D/material files.
+The case P3D files also refer to `p:\\moda\\casper\\data\\case_mini_basecolor.200.paa`. This extra texture is not included in the supplied archive; inspect its material use in Object Builder and obtain the source file or intentionally remap/remove that reference before building.
