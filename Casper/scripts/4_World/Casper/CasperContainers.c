@@ -10,6 +10,12 @@ class Casper_100 : Container_Base
             SetAllowDamage(false);
     }
 
+    // The case and everything stored inside it contribute zero total weight.
+    override protected float GetWeightSpecialized(bool forceRecalc = false)
+    {
+        return 0;
+    }
+
     override bool CanPutInCargo(EntityAI parent)
     {
         if (!super.CanPutInCargo(parent))
@@ -47,8 +53,7 @@ class Casper_100 : Container_Base
     }
 }
 
-// Keep the script hierarchy identical to the CfgVehicles hierarchy.
-// These variants inherit the cargo rules and invulnerability from Casper_100.
+// These variants inherit the cargo rules, zero-weight behavior and invulnerability.
 class Casper_200 : Casper_100
 {
 }
