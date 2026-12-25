@@ -45,7 +45,7 @@ class Casper_100 : Container_Base
 
         return true;
     }
-};
+}
 
 // Keep the script hierarchy identical to the CfgVehicles hierarchy.
 // These variants inherit the cargo rules and invulnerability from Casper_100.
