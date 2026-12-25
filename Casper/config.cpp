@@ -650,14 +650,19 @@ class CfgVehicles
         scope = 2;
         displayName = "Комплект шкафа Casper";
         descriptionShort = "Комплект для установки шкафа Casper";
-        model = "\DZ\gear\camping\wooden_case.p3d";
-        hologramMaterial = "wooden_case";
-        hologramMaterialPath = "dz\gear\camping\data";
+
+        // Use a compact vanilla handheld case, not the oversized world wooden crate.
+        model = "\DZ\gear\containers\Protector_Case.p3d";
+
+        // The hologram must be the actual shelf; otherwise KitBase looks for
+        // a missing CasperShelfKitPlacing config class.
+        projectionTypename = "CasperShelf";
+
         slopeTolerance = 0.4;
         yawPitchRollLimit[] = {45, 45, 45};
-        rotationFlags = 2;
-        weight = 10000;
-        itemSize[] = {10, 5};
+        rotationFlags = 17;
+        weight = 5000;
+        itemSize[] = {3, 4};
     };
 
     // ==================================================
@@ -673,6 +678,12 @@ class CfgVehicles
         weight = 0;
         varWetMin = 0;
         varWetMax = 0;
+
+        // Hologram settings are read from the projection entity (CasperShelf).
+        hologramMaterial = "wooden_case";
+        hologramMaterialPath = "dz\gear\camping\data";
+        slopeTolerance = 0.4;
+        yawPitchRollLimit[] = {45, 45, 45};
 
         attachments[] =
         {
