@@ -73,25 +73,15 @@ class CasperShelf : Container_Base
 
     override bool CanReceiveItemIntoCargo(EntityAI item)
     {
-        if (!super.CanReceiveItemIntoCargo(item))
-            return false;
-
-        // Cases go into the two shelf attachment slots, never into shelf cargo.
-        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
-            return false;
-
-        return true;
+        // The shelf must not accept ordinary items or containers in Cargo.
+        // Casper cases are installed only through the two attachment slots.
+        return false;
     }
 
     override bool CanLoadItemIntoCargo(EntityAI item)
     {
-        if (!super.CanLoadItemIntoCargo(item))
-            return false;
-
-        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
-            return false;
-
-        return true;
+        // Keep the shelf Cargo empty when restoring saved inventory as well.
+        return false;
     }
 
     override bool CanReceiveAttachment(EntityAI attachment, int slotId)
