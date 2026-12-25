@@ -58,6 +58,33 @@ class Casper_800 : Casper_100 {};
 class Casper_1000 : Casper_100 {};
 
 // ============================================================================
+// IN-HANDS IK — use the vanilla SmallProtectorCase grip/workspace.
+// Without an explicit profile these custom Inventory_Base items fall back
+// to the generic item pose, which can place the model incorrectly in hands.
+// ============================================================================
+
+modded class ModItemRegisterCallbacks
+{
+    override void RegisterOneHanded(DayZPlayerType pType, DayzPlayerItemBehaviorCfg pBehavior)
+    {
+        super.RegisterOneHanded(pType, pBehavior);
+
+        string handWorkspace = "dz/anims/workspaces/player/player_main/player_main_1h.asi";
+        string handIK = "dz/anims/anm/player/ik/gear/protector_case.anm";
+
+        pType.AddItemInHandsProfileIK("Casper_100", handWorkspace, pBehavior, handIK);
+        pType.AddItemInHandsProfileIK("Casper_200", handWorkspace, pBehavior, handIK);
+        pType.AddItemInHandsProfileIK("Casper_400", handWorkspace, pBehavior, handIK);
+        pType.AddItemInHandsProfileIK("Casper_600", handWorkspace, pBehavior, handIK);
+        pType.AddItemInHandsProfileIK("Casper_800", handWorkspace, pBehavior, handIK);
+        pType.AddItemInHandsProfileIK("Casper_1000", handWorkspace, pBehavior, handIK);
+
+        // The portable kit uses the vanilla Protector Case model too.
+        pType.AddItemInHandsProfileIK("CasperShelfKit", handWorkspace, pBehavior, handIK);
+    }
+}
+
+// ============================================================================
 // SHELF — accepts only Casper cases and cannot be packed while occupied.
 // ============================================================================
 
