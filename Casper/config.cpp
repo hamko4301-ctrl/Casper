@@ -76,7 +76,6 @@ class CfgNonAIVehicles
 class CfgVehicles
 {
     class Container_Base;
-    class SurvivorBase;
 
     class SurvivorBase
     {
