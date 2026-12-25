@@ -1,44 +1,39 @@
 # Casper mod audit — 2026-12-26
 
-## Changes made in this audit
+## Full case set restored
 
-- Added `DZ_Characters` to `CfgPatches.requiredAddons[]` because `SurvivorBase` is patched to add the `Case` attachment slot.
-- Changed the two `CfgNonAIVehicles.model` paths to use the archive's actual wrapper proxy files `Model/proxy/proxy.100.p3d` and `Model/proxy/proxy.200.p3d`.
-- Limited the active classes to `Casper_100`, `Casper_200` and `CasperShelf`, matching the selected two-case scope.
-- Added an override of `GetWeightSpecialized` to return zero for the case and all its contents, not merely the case's own `weight = 0` config value.
-- Updated the main README to reflect the actual server-side `SetAllowDamage(false)` implementation and to identify unfinished temperature/water validation.
-- Expanded the model and texture READMEs with the exact outstanding Object Builder path changes and the missing referenced texture.
+- Registered all six variants: Casper_100, Casper_200, Casper_400, Casper_600, Casper_800 and Casper_1000.
+- Configured cargo grids: 20×5, 20×10, 20×20, 20×30, 20×40 and 20×50.
+- Added matching Enforce Script classes for all six variants. They inherit the shared case behavior from Casper_100.
+- Kept the shelf at exactly two attachment slots: CasperShelfSlot1 and CasperShelfSlot2. Both slots accept any of the six case variants.
+- Preserved the separate character attachment slot named Case and did not register a character-model proxy.
 
-## Source and configuration checks
+## Shared case behavior
 
-- The two active case class names and cargo grid dimensions agree between `config.cpp` and the Enforce Script class hierarchy.
-- The character slot name is `Case`; no character-model proxy is registered, matching the requirement that the attached case not render on the survivor model.
-- The shelf exposes exactly two attachment slots.
-- Shelf attachment validation accepts the two active case classes (through their shared base class) and rejects other items.
-- The shelf rejects all Cargo insertion and saved Cargo loading, so ordinary items can only be placed in its two attachment slots.
-- Cargo rules reject nested Casper cases and the shelf.
-- Script class braces are balanced and every active configured scripted entity has a matching script class declaration.
+- Shared base class disables damage server-side.
+- Shared specialized weight calculation returns zero.
+- Cargo rules prevent cases and the shelf from being nested inside case/shelf cargo.
+- Shelf Cargo remains disabled; cases are installed only through its two attachment slots.
+- Case wetness limits remain configured as zero. Full water-resistance behavior is not yet proven.
+- Temperature protection of stored items is not implemented yet.
 
-## Archive findings that still block a clean final build
+## Source/configuration checks
 
-- `Shelf.p3d` currently contains proxy selections to the direct `Model/100/100` and `Model/200/200` paths. The config now registers the wrapper resources under `Model/proxy/`; the parent and wrapper proxy selections must be aligned in Object Builder as described in `Model/README.md`.
-- The wrapper proxy P3Ds contain old absolute paths to the case P3Ds.
-- The two active case P3Ds and the shelf P3D contain old absolute texture paths rooted at `P:\\moda\\Case 2.0\\textures\\...`.
-- Both active case models also reference `p:\\moda\\casper\\data\\case_mini_basecolor.200.paa`; this texture is absent from the supplied archive. It must be obtained or the material assignment intentionally corrected after inspection.
-- Binary P3D/PAA assets have not been uploaded to this repository and were not altered in this audit.
+- All six configured class names are listed in CfgPatches.units[].
+- All six config classes have matching script classes.
+- Each variant points to its corresponding model path and grid dimensions.
+- Shelf config exposes exactly two attachment slots and two proxy resource registrations.
+- All six variants inherit from Casper_100, so shelf attachment validation accepts every variant through the shared base class.
+- Character slot name remains Case; no character-model proxy is registered.
 
-## Still requires testing
+## Remaining asset/build work
 
-- AddonBuilder/DayZ Tools compilation and PBO inspection.
-- Enforce Script compilation in the DayZ script compiler.
-- In-game test of case creation, zero displayed weight, cargo restrictions, persistence after restart, shelf attachments, and non-rendering character slot.
-- Full protection against water and temperature changes in contained items is not yet demonstrated. Current config only sets the case wetness limits to zero; complete environmental behavior must be confirmed in game.
-- Shelf proxy orientation, geometry and visual display require Object Builder and in-game validation.
+- Binary P3D/PAA assets are not committed in this source-only repository.
+- Confirm all six model files and texture files are present in the local addon source tree.
+- Correct old absolute texture paths in all P3D materials using Object Builder.
+- Correct the shelf and wrapper proxy internal references in Object Builder.
+- Resolve the known missing case_mini_basecolor.200.paa reference after inspecting its material usage.
+- Build and inspect the PBO with DayZ Tools.
+- Compile Enforce Script and test all six cases, shelf attachments, persistence, cargo restrictions, weight, damage, wetness and temperature behavior in game.
 
-## References
-
-- [Bohemia Interactive DayZ modding basics](https://community.bistudio.com/wiki/DayZ:Modding_Basics)
-- [Bohemia Interactive DayZ modding structure](https://community.bistudio.com/wiki/DayZ:Modding_Structure)
-- [DayZ Modding Wiki — P3D proxy system](https://stardz-team.github.io/DayZ-Modding-Wiki/en/04-file-formats/02-models.html)
-- [DayZ Script API — Entity.GetWeightSpecialized](https://dayzexplorer.zeroy.com/class_entity.html)
-- [Bohemia Interactive DayZ Script Diff — example GetWeightSpecialized override](https://github.com/BohemiaInteractive/DayZ-Script-Diff)
+No claim is made that the PBO has been compiled or that in-game tests have passed.
