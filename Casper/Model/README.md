@@ -41,7 +41,7 @@ For each case model:
 
 ## Kit model
 
-No custom kit P3D is required. `CasperShelfKit` uses the vanilla wooden case model from DayZ.
+No custom kit P3D is required. `CasperShelfKit` uses the vanilla handheld model `\\DZ\\gear\\containers\\Protector_Case.p3d`. Its placement preview is explicitly redirected to `CasperShelf` with `projectionTypename`.
 
 ## Important
 
