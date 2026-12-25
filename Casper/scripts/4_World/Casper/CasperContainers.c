@@ -1,11 +1,10 @@
-// Script-side classes mirror the active CfgVehicles classes in config.cpp.
+// Script-side classes mirror all registered Casper case variants in config.cpp.
 
 class Casper_100 : Container_Base
 {
     void Casper_100()
     {
-        // Make the case indestructible on the server,
-        // without relying on the global disableContainerDamage setting.
+        // Make every Casper case variant indestructible on the server.
         if (g_Game && g_Game.IsServer())
             SetAllowDamage(false);
     }
@@ -53,9 +52,11 @@ class Casper_100 : Container_Base
     }
 }
 
-class Casper_200 : Casper_100
-{
-}
+class Casper_200 : Casper_100 {};
+class Casper_400 : Casper_100 {};
+class Casper_600 : Casper_100 {};
+class Casper_800 : Casper_100 {};
+class Casper_1000 : Casper_100 {};
 
 class CasperShelf : Container_Base
 {
@@ -74,7 +75,7 @@ class CasperShelf : Container_Base
     override bool CanReceiveItemIntoCargo(EntityAI item)
     {
         // The shelf must not accept ordinary items or containers in Cargo.
-        // Casper cases are installed only through the two attachment slots.
+        // Casper cases are installed only through its two attachment slots.
         return false;
     }
 
@@ -86,7 +87,7 @@ class CasperShelf : Container_Base
 
     override bool CanReceiveAttachment(EntityAI attachment, int slotId)
     {
-        // Only Casper 100 and Casper 200 are valid shelf attachments.
+        // Accept any of the six Casper case variants in either shelf slot.
         if (!attachment || !attachment.IsInherited(Casper_100))
             return false;
 
