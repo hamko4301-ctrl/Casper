@@ -23,6 +23,7 @@
 ## Placement and dismantling
 - `CasperShelfKit` script extends vanilla `KitBase`.
 - Standard DayZ hologram placement is used.
+- The six cases and portable kit are registered with the vanilla SmallProtectorCase in-hands profile: `dz/anims/workspaces/player/player_main/player_main_1h.asi` + `dz/anims/anm/player/ik/gear/protector_case.anm`.
 - Placement creates `CasperShelf` at the final placement position and orientation.
 - A custom timed action dismantles only an empty shelf.
 - Dismantling returns a kit to inventory, with a ground fallback if inventory space is unavailable.
