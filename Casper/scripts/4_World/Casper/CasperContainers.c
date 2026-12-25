@@ -130,7 +130,16 @@ class CasperShelfKit : KitBase
         }
         else
         {
-            Print("[Casper] ERROR: failed to create CasperShelf from CasperShelfKit.");
+            // ActionDeployObject consumes KitBase after a completed placement.
+            // Restore a replacement kit if the shelf entity could not be spawned.
+            ItemBase replacementKit = ItemBase.Cast(g_Game.CreateObjectEx("CasperShelfKit", position, ECE_PLACE_ON_SURFACE));
+            if (replacementKit)
+            {
+                replacementKit.SetPosition(position);
+                replacementKit.SetOrientation(orientation);
+            }
+
+            Print("[Casper] ERROR: shelf creation failed; attempted to restore the kit.");
         }
     }
 }
