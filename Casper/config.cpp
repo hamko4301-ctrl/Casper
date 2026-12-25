@@ -55,7 +55,6 @@ class CfgVehicles
         descriptionShort = "Casper storage case - 100 slots.";
         model = "\\Casper\\Model\\100\\100.p3d";
         weight = 0;
-        itemSize[] = {5, 5};
         itemsCargoSize[] = {20, 5};
         inventorySlot[] = {"CasperShelfSlot1", "CasperShelfSlot2"};
     };
