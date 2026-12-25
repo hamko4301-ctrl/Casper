@@ -1,15 +1,17 @@
-// Script-side classes mirror all registered Casper case variants in config.cpp.
+// ============================================================================
+// Casper Cases and Shelf — 4_World
+// Six case variants share behavior; the shelf supports 14 case attachments.
+// ============================================================================
 
 class Casper_100 : Container_Base
 {
     void Casper_100()
     {
-        // Make every Casper case variant indestructible on the server.
         if (g_Game && g_Game.IsServer())
             SetAllowDamage(false);
     }
 
-    // The case and everything stored inside it contribute zero total weight.
+    // Zero specialized weight for the case and stored cargo.
     override protected float GetWeightSpecialized(bool forceRecalc = false)
     {
         return 0;
@@ -20,7 +22,6 @@ class Casper_100 : Container_Base
         if (!super.CanPutInCargo(parent))
             return false;
 
-        // A Casper case cannot be placed inside another Casper case or the shelf.
         if (parent && (parent.IsInherited(Casper_100) || parent.GetType() == "CasperShelf"))
             return false;
 
@@ -32,8 +33,7 @@ class Casper_100 : Container_Base
         if (!super.CanReceiveItemIntoCargo(item))
             return false;
 
-        // Do not allow any Casper case or shelf to be stored inside this case.
-        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
+        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
             return false;
 
         return true;
@@ -44,8 +44,7 @@ class Casper_100 : Container_Base
         if (!super.CanLoadItemIntoCargo(item))
             return false;
 
-        // Apply the same restriction when the game restores saved cargo.
-        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf"))
+        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
             return false;
 
         return true;
@@ -58,48 +57,169 @@ class Casper_600 : Casper_100 {};
 class Casper_800 : Casper_100 {};
 class Casper_1000 : Casper_100 {};
 
+// ============================================================================
+// SHELF — accepts only Casper cases and cannot be packed while occupied.
+// ============================================================================
+
 class CasperShelf : Container_Base
 {
+    bool CanBeDismantled()
+    {
+        if (!GetInventory())
+            return false;
+
+        return GetInventory().AttachmentCount() == 0;
+    }
+
+    override bool IsTakeable()
+    {
+        return false;
+    }
+
     override bool CanPutInCargo(EntityAI parent)
     {
-        if (!super.CanPutInCargo(parent))
-            return false;
-
-        // The shelf itself cannot be put into a Casper case or another shelf.
-        if (parent && (parent.IsInherited(Casper_100) || parent.GetType() == "CasperShelf"))
-            return false;
-
-        return true;
+        return false;
     }
 
     override bool CanReceiveItemIntoCargo(EntityAI item)
     {
-        // The shelf must not accept ordinary items or containers in Cargo.
-        // Casper cases are installed only through its two attachment slots.
         return false;
     }
 
     override bool CanLoadItemIntoCargo(EntityAI item)
     {
-        // Keep the shelf Cargo empty when restoring saved inventory as well.
         return false;
     }
 
     override bool CanReceiveAttachment(EntityAI attachment, int slotId)
     {
-        // Accept any of the six Casper case variants in either shelf slot.
-        if (!attachment || !attachment.IsInherited(Casper_100))
+        if (!super.CanReceiveAttachment(attachment, slotId))
             return false;
 
-        return super.CanReceiveAttachment(attachment, slotId);
+        return attachment && attachment.IsInherited(Casper_100);
     }
 
     override bool CanLoadAttachment(EntityAI attachment)
     {
-        // Enforce the same rule while loading saved attachments.
-        if (!attachment || !attachment.IsInherited(Casper_100))
+        if (!super.CanLoadAttachment(attachment))
             return false;
 
-        return super.CanLoadAttachment(attachment);
+        return attachment && attachment.IsInherited(Casper_100);
+    }
+}
+
+// ============================================================================
+// PORTABLE KIT — uses vanilla wooden_case.p3d and KitBase placement.
+// ============================================================================
+
+class CasperShelfKit : KitBase
+{
+    override void OnPlacementComplete(Man player, vector position = "0 0 0", vector orientation = "0 0 0")
+    {
+        super.OnPlacementComplete(player, position, orientation);
+
+        if (!g_Game || !g_Game.IsServer())
+            return;
+
+        CasperShelf shelf = CasperShelf.Cast(g_Game.CreateObjectEx("CasperShelf", GetPosition(), ECE_PLACE_ON_SURFACE));
+        if (shelf)
+        {
+            shelf.SetPosition(position);
+            shelf.SetOrientation(orientation);
+            HideAllSelections();
+        }
+        else
+        {
+            Print("[Casper] ERROR: failed to create CasperShelf from CasperShelfKit.");
+        }
+    }
+}
+
+// ============================================================================
+// DISMANTLE ACTION — only available when all 14 attachment slots are empty.
+// ============================================================================
+
+class ActionDismantleCasperShelfCB : ActionContinuousBaseCB
+{
+    override void CreateActionComponent()
+    {
+        m_ActionData.m_ActionComponent = new CAContinuousTime(UATimeSpent.DEFAULT_DECONSTRUCT);
+    }
+}
+
+class ActionDismantleCasperShelf : ActionContinuousBase
+{
+    void ActionDismantleCasperShelf()
+    {
+        m_CallbackClass = ActionDismantleCasperShelfCB;
+        m_CommandUID = DayZPlayerConstants.CMD_ACTIONFB_CRAFTING;
+        m_FullBody = true;
+        m_StanceMask = DayZPlayerConstants.STANCEMASK_CROUCH;
+        m_SpecialtyWeight = UASoftSkillsWeight.ROUGH_HIGH;
+        m_Text = "Разобрать шкаф Casper";
+    }
+
+    override void CreateConditionComponents()
+    {
+        m_ConditionTarget = new CCTNonRuined(UAMaxDistances.DEFAULT);
+        m_ConditionItem = new CCINotPresent();
+    }
+
+    override typename GetInputType()
+    {
+        return ContinuousInteractActionInput;
+    }
+
+    override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)
+    {
+        if (!player || !target)
+            return false;
+
+        CasperShelf shelf = CasperShelf.Cast(target.GetObject());
+        return shelf && shelf.CanBeDismantled();
+    }
+
+    override void OnFinishProgressServer(ActionData action_data)
+    {
+        super.OnFinishProgressServer(action_data);
+
+        CasperShelf shelf = CasperShelf.Cast(action_data.m_Target.GetObject());
+        if (!shelf || !shelf.CanBeDismantled())
+            return;
+
+        PlayerBase player = action_data.m_Player;
+        if (!player)
+            return;
+
+        // Return the kit to inventory when possible; otherwise drop it beside
+        // the shelf. The shelf is deleted only after the kit was created.
+        EntityAI kit = player.GetInventory().CreateInInventory("CasperShelfKit");
+        if (!kit)
+            kit = g_Game.CreateObjectEx("CasperShelfKit", shelf.GetPosition(), ECE_PLACE_ON_SURFACE);
+
+        if (kit)
+            shelf.Delete();
+        else
+            Print("[Casper] ERROR: failed to return CasperShelfKit; shelf was kept.");
+    }
+}
+
+// Add the action to the shelf entity.
+modded class CasperShelf
+{
+    override void SetActions()
+    {
+        super.SetActions();
+        AddAction(ActionDismantleCasperShelf);
+    }
+}
+
+// Register the new action globally.
+modded class ActionConstructor
+{
+    override void RegisterActions(TTypenameArray actions)
+    {
+        super.RegisterActions(actions);
+        actions.Insert(ActionDismantleCasperShelf);
     }
 }
