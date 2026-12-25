@@ -28,7 +28,7 @@ The `Case` slot is registered in `CfgSlots`, added to `SurvivorBase.attachments[
 
 ## Shelf kit: placement and dismantling
 
-`CasperShelfKit` is the portable deployment item and uses the vanilla wooden case model `\DZ\gear\camping\wooden_case.p3d`.
+`CasperShelfKit` is the portable deployment item and uses the vanilla handheld protective case model `\DZ\gear\containers\Protector_Case.p3d`. Its `projectionTypename = "CasperShelf"` makes the placement hologram display the actual shelf instead of looking for a missing `CasperShelfKitPlacing` class.
 
 The 4_World script uses vanilla `KitBase` placement, creates `CasperShelf` at the hologram's final position and orientation, and hides the kit so the standard deploy action consumes it. A timed `Разобрать шкаф Casper` action returns a new kit to the player's inventory, or drops it beside the shelf if the inventory is full.
 
