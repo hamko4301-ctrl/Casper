@@ -1,0 +1,10 @@
+name = "Casper Cases";
+picture = "";
+logo = "";
+logoSmall = "";
+logoOver = "";
+tooltip = "Casper Cases";
+tooltipOwned = "Casper Cases";
+overview = "Casper storage cases and a two-slot display shelf.";
+author = "";
+overviewPicture = "";

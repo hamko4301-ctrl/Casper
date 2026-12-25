@@ -9,8 +9,38 @@ class CfgPatches
     };
 };
 
+class CfgMods
+{
+    class Casper
+    {
+        dir = "Casper";
+        name = "Casper Cases";
+        credits = "";
+        author = "";
+        authorID = "0";
+        version = "1.0";
+        type = "mod";
+        dependencies[] = {"World"};
+
+        class defs
+        {
+            class worldScriptModule
+            {
+                value = "";
+                files[] = {"Casper/scripts/4_World"};
+            };
+        };
+    };
+};
+
 class CfgSlots
 {
+    class Slot_Case
+    {
+        name = "Case";
+        displayName = "Case";
+    };
+
     class Slot_CasperShelfSlot1
     {
         name = "CasperShelfSlot1";
@@ -28,7 +58,6 @@ class CfgNonAIVehicles
 {
     class ProxyAttachment;
 
-    // These model paths match the two proxy references embedded in Shelf.p3d.
     class ProxyCasperShelfSlot1: ProxyAttachment
     {
         scope = 2;
@@ -47,6 +76,12 @@ class CfgNonAIVehicles
 class CfgVehicles
 {
     class Container_Base;
+    class SurvivorBase;
+
+    class SurvivorBase
+    {
+        attachments[] += {"Case"};
+    };
 
     class Casper_100: Container_Base
     {
@@ -55,8 +90,10 @@ class CfgVehicles
         descriptionShort = "Casper storage case - 100 slots.";
         model = "\\Casper\\Model\\100\\100.p3d";
         weight = 0;
+        varWetMin = 0;
+        varWetMax = 0;
         itemsCargoSize[] = {20, 5};
-        inventorySlot[] = {"CasperShelfSlot1", "CasperShelfSlot2"};
+        inventorySlot[] = {"Case", "CasperShelfSlot1", "CasperShelfSlot2"};
     };
 
     class Casper_200: Casper_100
@@ -105,10 +142,6 @@ class CfgVehicles
         displayName = "Casper Shelf";
         descriptionShort = "Storage shelf for two Casper cases.";
         model = "\\Casper\\Model\\shelf\\Shelf.p3d";
-        attachments[] =
-        {
-            "CasperShelfSlot1",
-            "CasperShelfSlot2"
-        };
+        attachments[] = {"CasperShelfSlot1", "CasperShelfSlot2"};
     };
 };
