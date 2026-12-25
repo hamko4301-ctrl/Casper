@@ -2,15 +2,13 @@
 
 Source layout for the Casper storage-case mod.
 
-## Included classes
+## Active classes
 
-- `Casper_100` — cargo grid 20×5.
-- `Casper_200` — cargo grid 20×10.
-- `Casper_400` — cargo grid 20×20.
-- `Casper_600` — cargo grid 20×30.
-- `Casper_800` — cargo grid 20×40.
-- `Casper_1000` — cargo grid 20×50.
+- `Casper_100` — cargo grid 20×5 (100 slots).
+- `Casper_200` — cargo grid 20×10 (200 slots).
 - `CasperShelf` — shelf with two attachment slots.
+
+Variants 400–1000 are present in the supplied archive but are not registered in the active mod scope.
 
 ## PBO source layout
 
@@ -24,7 +22,7 @@ Preserve the archive's case-sensitive folder names: `Model` and `textures`.
 
 ## Asset import and proxy wiring
 
-The original P3D/PAA files from the supplied archive are not committed in this source-only repository. Place them in the matching folders described in `Casper/Model/README.md` and `Casper/textures/README.md`.
+The original P3D/PAA files from the supplied archive are not committed in this source-only repository. Place the active assets in the matching folders described in `Casper/Model/README.md` and `Casper/textures/README.md`.
 
 The PBO prefix sets the virtual root for files in the PBO. It does **not** rewrite old absolute drive paths embedded in P3D proxy and material data. Those embedded references must be corrected in Object Builder and then rebuilt.
 
@@ -38,7 +36,7 @@ The shelf and wrapper proxy P3D internal proxy references still need to be updat
 
 - Character attachment slot: `Case`; no character-model proxy is registered, so the attached case is intended to remain invisible on the survivor model.
 - The shelf has two attachment slots: `CasperShelfSlot1` and `CasperShelfSlot2`.
-- All six case variants accept the character slot and both shelf slots.
+- Only `Casper_100` and `Casper_200` are active, and both can use the character slot and either shelf slot.
 - Cases and shelves are blocked from being placed inside case/shelf cargo. Cases are accepted by the shelf only through its two attachment slots.
 - Server-side case damage is disabled by calling `SetAllowDamage(false)` in the case constructor.
 - The case's specialized weight calculation returns zero, including the weight of items inside the case.
