@@ -1,40 +1,48 @@
-# Model assets and Object Builder path checklist
+# Model assets and Object Builder checklist
 
-The supplied archive contains these case models:
+## Local P3D files
 
-- `100/100.p3d`
-- `200/200.p3d`
-- `400/400.p3d`
-- `600/600.p3d`
-- `800/800.p3d`
-- `1000/1000.p3d`
-- Shelf: `shelf/Shelf.p3d`
-- Shelf proxy wrappers: `proxy/proxy.100.p3d`, `proxy/proxy.200.p3d`
+The source repository does not contain binary models. The local addon tree must include:
 
-## Registered case variants
+- `model/Casper_Case_100.p3d`
+- `model/Casper_Case_200.p3d`
+- `model/Casper_Case_400.p3d`
+- `model/Casper_Case_600.p3d`
+- `model/Casper_Case_800.p3d`
+- `model/Casper_Case_1000.p3d`
+- `model/Shelf.p3d`
+- `proxy/slot01.p3d` through `proxy/slot14.p3d`
 
-The config registers all six case classes and expects the matching P3D files in the paths above. Cargo grids are 20×5, 20×10, 20×20, 20×30, 20×40 and 20×50 respectively.
+These paths follow the current `Casper/config.cpp` paths and the `Casper` PBO prefix.
 
-## Required virtual proxy relationships
+## Shelf proxy contract
 
-The addon config registers exactly two shelf attachment proxy resources:
+The 14 proxy references in `Shelf.p3d` must match `proxy:\Casper\proxy\slot01` through `proxy:\Casper\proxy\slot14` (Object Builder appends an instance suffix such as `.001`).
 
-- `\\Casper\\Model\\proxy\\proxy.100.p3d` for `CasperShelfSlot1`
-- `\\Casper\\Model\\proxy\\proxy.200.p3d` for `CasperShelfSlot2`
+Each matching `CfgNonAIVehicles` entry maps one proxy resource to the same-numbered `CasperShelfSlotXX`. Do not change the 14 transforms/orientations already authored in Object Builder.
 
-The archive's current proxy wiring does not fully match this configuration. Correct these references in Object Builder before the final binarize/PBO build:
+The slot proxy resources are attachment proxy resources, not fixed visible case models. The visible model must come from the actual attached case's own class model and its own texture/material setup. Do not hard-wire Casper 100 or 200 into each slot resource.
 
-1. In `shelf/Shelf.p3d`, replace its two current direct proxy selections (which point at `Model/100/100` and `Model/200/200`) with proxy selections for `Casper/Model/proxy/proxy.100` and `Casper/Model/proxy/proxy.200`. Object Builder appends the per-instance numeric suffix.
-2. In `proxy/proxy.100.p3d`, make its child proxy point to `Casper/Model/100/100`.
-3. In `proxy/proxy.200.p3d`, make its child proxy point to `Casper/Model/200/200`.
-4. Check the Resolution LOD and any relevant geometry/view/fire LODs, transform, scale, and selection names in Object Builder. Do not rely on text replacement in the binary P3D.
+## LOD checklist for Shelf.p3d
 
-The shelf intentionally has only two physical proxy/attachment positions. They accept any one of the six Casper case classes.
+- Resolution LOD: preserve all 14 proxy placements and transforms.
+- View Geometry: keep proxy/view-collision references required by the target DayZ build; verify in game.
+- Geometry: create closed, convex collision components with assigned mass so the player cannot walk through the shelf.
+- Fire Geometry: validate separately if needed for the final design.
+- Check all six case variants in every one of the 14 positions.
 
-## Texture references
+## Case model checklist
 
-Inspect all six case models and the shelf for old absolute texture paths under `P:\\moda\\Case 2.0\\textures\\...`. Repoint each material to the corresponding existing project texture under `Casper/textures/`, preserving the archive's actual per-variant texture filenames.
+For each case model:
+- Create a named selection exactly `camo` over intended visible polygons in each used Resolution LOD.
+- Assign the selection to the correct surfaces.
+- Confirm its configured PAA and RVMAT files exist at the exact paths.
+- Check that RVMAT texture stages reference the intended variant texture, not a shared incorrect file.
 
-**Known missing referenced texture:** the previously inspected 100 and 200 P3Ds also referenced `p:\\moda\\casper\\data\\case_mini_basecolor.200.paa`, which was not present in the supplied archive. Check whether the other case models use the same material. Add the original texture or deliberately correct the material assignment after inspection; do not silently substitute an unrelated texture.
+## Kit model
 
-The P3D/PAA files are not included in this source-only GitHub commit. The PBO prefix does not rewrite absolute paths embedded in a P3D.
+No custom kit P3D is required. `CasperShelfKit` uses the vanilla wooden case model from DayZ.
+
+## Important
+
+P3D files must be saved and binarized locally with DayZ Tools. PBO prefix does not rewrite embedded proxy/material references. This source update does not compile the user's local binary assets or verify in-game behaviour.
