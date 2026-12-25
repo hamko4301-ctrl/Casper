@@ -641,8 +641,8 @@ class CfgVehicles
 
     // ==================================================
     // CASPER SHELF KIT
-    // Uses the vanilla wooden crate model as the portable kit.
-    // Script class CasperShelfKit extends KitBase for hologram placement.
+    // Uses the vanilla handheld Protector Case model as the portable kit.
+    // projectionTypename routes placement preview to the actual CasperShelf.
     // ==================================================
 
     class CasperShelfKit : Inventory_Base
