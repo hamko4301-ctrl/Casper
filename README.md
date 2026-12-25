@@ -22,20 +22,29 @@ Build the contents of the `Casper/` directory as one addon, using the included `
 
 Preserve the archive's case-sensitive folder names: `Model` and `textures`.
 
-## Asset import
+## Asset import and proxy wiring
 
-The original P3D/PAA files from the supplied archive are deliberately not modified or duplicated by this source commit. Place them in the matching folders described in `Casper/Model/README.md` and `Casper/textures/README.md`.
+The original P3D/PAA files from the supplied archive are not committed in this source-only repository. Place them in the matching folders described in `Casper/Model/README.md` and `Casper/textures/README.md`.
 
-**Important:** a PBO prefix controls the virtual path of files in the PBO. It does not automatically rewrite old absolute drive paths embedded in P3D proxy/material data. Those embedded references must already point to valid virtual paths before the final in-game test.
+The PBO prefix sets the virtual root for files in the PBO. It does **not** rewrite old absolute drive paths embedded in P3D proxy and material data. Those embedded references must be corrected in Object Builder and then rebuilt.
+
+The two `CfgNonAIVehicles` entries point to the archive's wrapper proxy models:
+- `\\Casper\\Model\\proxy\\proxy.100.p3d`
+- `\\Casper\\Model\\proxy\\proxy.200.p3d`
+
+The shelf and wrapper proxy P3D internal proxy references still need to be updated in Object Builder to match these virtual paths. See `Casper/Model/README.md`.
 
 ## Current implementation scope
 
-- The character attachment slot is named `Case`; no character-model proxy is registered for it, so the case is intended to remain invisible on the survivor model.
-- The shelf currently exposes two attachment slots, `CasperShelfSlot1` and `CasperShelfSlot2`.
+- Character attachment slot: `Case`; no character-model proxy is registered, so the attached case is intended to remain invisible on the survivor model.
+- The shelf has two attachment slots: `CasperShelfSlot1` and `CasperShelfSlot2`.
+- All six case variants accept the character slot and both shelf slots.
 - Cases and shelves are blocked from being placed inside case/shelf cargo. Cases are accepted by the shelf only through its two attachment slots.
-- Case container damage protection is initialized through the engine's `disableContainerDamage` invulnerability type.
-- Wetness limits are set to zero in config.
+- Server-side case damage is disabled by calling `SetAllowDamage(false)` in the case constructor.
+- The case's specialized weight calculation returns zero, including the weight of items inside the case.
+- Case wetness limits are configured as zero. Full water-resistance behavior still needs in-game validation.
+- Temperature protection of stored items is not implemented yet.
 
 ## Not yet verified
 
-This repository commit is source/configuration only. It does not include the binary P3D/PAA assets, and it has not been compiled by DayZ Tools or tested in a running DayZ client/server. Shelf proxy rendering, the exact behavior of the custom player slot, persistence, temperature protection, and the final packed PBO still require validation in Object Builder and in game.
+This repository is source/configuration only. It does not include the binary P3D/PAA assets, and it has not been compiled by DayZ Tools or tested in a running DayZ client/server. Shelf proxy rendering, the custom player slot behavior, persistence, full water protection, temperature protection, and the final packed PBO still require validation in Object Builder and in game.
