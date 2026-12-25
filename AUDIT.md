@@ -1,39 +1,42 @@
-# Casper mod audit — 2026-12-26
+# Casper mod audit — 14-slot shelf implementation
 
-## Full case set restored
+## Registered items
+- Six cases: `Casper_100`, `Casper_200`, `Casper_400`, `Casper_600`, `Casper_800`, `Casper_1000`.
+- Cargo grids: 20×5, 20×10, 20×20, 20×30, 20×40 and 20×50.
+- Portable deployment item: `CasperShelfKit`, using the vanilla wooden case model.
+- Installed structure: `CasperShelf`.
 
-- Registered all six variants: Casper_100, Casper_200, Casper_400, Casper_600, Casper_800 and Casper_1000.
-- Configured cargo grids: 20×5, 20×10, 20×20, 20×30, 20×40 and 20×50.
-- Added matching Enforce Script classes for all six variants. They inherit the shared case behavior from Casper_100.
-- Kept the shelf at exactly two attachment slots: CasperShelfSlot1 and CasperShelfSlot2. Both slots accept any of the six case variants.
-- Preserved the separate character attachment slot named Case and did not register a character-model proxy.
+## Player slot
+- `Case` is registered in `CfgSlots`.
+- `SurvivorBase.attachments[]` includes `Case`.
+- `SurvivorBase.InventoryEquipment.playerSlots[]` includes `Slot_Case` for the inventory UI.
+- No character proxy is registered, so the case is not intended to render on the survivor model.
 
-## Shared case behavior
+## Shelf attachments
+- Shelf has 14 slots: `CasperShelfSlot01`–`CasperShelfSlot14`.
+- All six case types list all 14 slots in `inventorySlot[]`.
+- 14 `CfgNonAIVehicles` proxy resources are registered: `slot01.p3d`–`slot14.p3d`.
+- Shelf script accepts only items inheriting from `Casper_100`.
+- Shelf cargo is disabled.
+- Dismantling is blocked while any attachment is present.
 
-- Shared base class disables damage server-side.
-- Shared specialized weight calculation returns zero.
-- Cargo rules prevent cases and the shelf from being nested inside case/shelf cargo.
-- Shelf Cargo remains disabled; cases are installed only through its two attachment slots.
-- Case wetness limits remain configured as zero. Full water-resistance behavior is not yet proven.
-- Temperature protection of stored items is not implemented yet.
+## Placement and dismantling
+- `CasperShelfKit` script extends vanilla `KitBase`.
+- Standard DayZ hologram placement is used.
+- Placement creates `CasperShelf` at the final placement position and orientation.
+- A custom timed action dismantles only an empty shelf.
+- Dismantling returns a kit to inventory, with a ground fallback if inventory space is unavailable.
+- The kit uses the vanilla wooden case model; no custom kit P3D is required.
 
-## Source/configuration checks
+## Case behaviour
+- Shared script base disables case damage on the server.
+- Shared specialized weight method returns zero.
+- Cargo rules block nesting Casper cases, the shelf and the kit inside case cargo.
+- Wetness limits are configured at zero; full water resistance still needs in-game validation.
+- Temperature protection for stored items is not implemented.
 
-- All six configured class names are listed in CfgPatches.units[].
-- All six config classes have matching script classes.
-- Each variant points to its corresponding model path and grid dimensions.
-- Shelf config exposes exactly two attachment slots and two proxy resource registrations.
-- All six variants inherit from Casper_100, so shelf attachment validation accepts every variant through the shared base class.
-- Character slot name remains Case; no character-model proxy is registered.
-
-## Remaining asset/build work
-
-- Binary P3D/PAA assets are not committed in this source-only repository.
-- Confirm all six model files and texture files are present in the local addon source tree.
-- Correct old absolute texture paths in all P3D materials using Object Builder.
-- Correct the shelf and wrapper proxy internal references in Object Builder.
-- Resolve the known missing case_mini_basecolor.200.paa reference after inspecting its material usage.
-- Build and inspect the PBO with DayZ Tools.
-- Compile Enforce Script and test all six cases, shelf attachments, persistence, cargo restrictions, weight, damage, wetness and temperature behavior in game.
-
-No claim is made that the PBO has been compiled or that in-game tests have passed.
+## Verification status
+- Static source checks performed: bracket balance, six case config classes, 14 slot declarations, 14 proxy registrations, per-case slot arrays, character inventory slot registration and custom action registration.
+- Not compiled with DayZ Tools.
+- Not tested on a running DayZ client/server.
+- Binary P3D/PAA/RVMAT assets are not included in this repository; local model paths, proxy references, selections, materials, Geometry and View Geometry still require validation.
