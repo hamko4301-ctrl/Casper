@@ -1,11 +1,11 @@
 // ============================================================================
 // Casper Cases and Shelf — 4_World
-// Six case variants share behavior; the shelf supports 14 case attachments.
+// Five case variants share behavior; the shelf supports 14 case attachments.
 // ============================================================================
 
-class Casper_100 : Container_Base
+class CasperCaseBase : Container_Base
 {
-    void Casper_100()
+    void CasperCaseBase()
     {
         if (g_Game && g_Game.IsServer())
             SetAllowDamage(false);
@@ -22,7 +22,7 @@ class Casper_100 : Container_Base
         if (!super.CanPutInCargo(parent))
             return false;
 
-        if (parent && (parent.IsInherited(Casper_100) || parent.GetType() == "CasperShelf"))
+        if (parent && (parent.IsInherited(CasperCaseBase) || parent.GetType() == "CasperShelf"))
             return false;
 
         return true;
@@ -33,7 +33,7 @@ class Casper_100 : Container_Base
         if (!super.CanReceiveItemIntoCargo(item))
             return false;
 
-        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
+        if (item && (item.IsInherited(CasperCaseBase) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
             return false;
 
         return true;
@@ -44,18 +44,18 @@ class Casper_100 : Container_Base
         if (!super.CanLoadItemIntoCargo(item))
             return false;
 
-        if (item && (item.IsInherited(Casper_100) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
+        if (item && (item.IsInherited(CasperCaseBase) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
             return false;
 
         return true;
     }
 }
 
-class Casper_200 : Casper_100 {};
-class Casper_400 : Casper_100 {};
-class Casper_600 : Casper_100 {};
-class Casper_800 : Casper_100 {};
-class Casper_1000 : Casper_100 {};
+class Casper_200 : CasperCaseBase {};
+class Casper_400 : CasperCaseBase {};
+class Casper_600 : CasperCaseBase {};
+class Casper_800 : CasperCaseBase {};
+class Casper_1000 : CasperCaseBase {};
 
 // ============================================================================
 // IN-HANDS IK — use the vanilla SmallProtectorCase grip/workspace.
@@ -72,7 +72,6 @@ modded class ModItemRegisterCallbacks
         string handWorkspace = "dz/anims/workspaces/player/player_main/player_main_1h.asi";
         string handIK = "dz/anims/anm/player/ik/gear/protector_case.anm";
 
-        pType.AddItemInHandsProfileIK("Casper_100", handWorkspace, pBehavior, handIK);
         pType.AddItemInHandsProfileIK("Casper_200", handWorkspace, pBehavior, handIK);
         pType.AddItemInHandsProfileIK("Casper_400", handWorkspace, pBehavior, handIK);
         pType.AddItemInHandsProfileIK("Casper_600", handWorkspace, pBehavior, handIK);
@@ -123,7 +122,7 @@ class CasperShelf : Container_Base
         if (!super.CanReceiveAttachment(attachment, slotId))
             return false;
 
-        return attachment && attachment.IsInherited(Casper_100);
+        return attachment && attachment.IsInherited(CasperCaseBase);
     }
 
     override bool CanLoadAttachment(EntityAI attachment)
@@ -131,7 +130,7 @@ class CasperShelf : Container_Base
         if (!super.CanLoadAttachment(attachment))
             return false;
 
-        return attachment && attachment.IsInherited(Casper_100);
+        return attachment && attachment.IsInherited(CasperCaseBase);
     }
 }
 
