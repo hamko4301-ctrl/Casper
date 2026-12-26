@@ -11,7 +11,7 @@ VertexShaderID = "Super";
 
 class Stage0
 {
-    texture = "Casper\Data\Case_mini_BaseColor.1000.paa";
+    texture = "Casper\textures\Case_mini_BaseColor.1000.paa";
     uvSource = "tex";
 
     class uvTransform
