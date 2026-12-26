@@ -69,6 +69,7 @@ class CfgVehicles
 {
     class Inventory_Base;
     class Container_Base;
+    class SurvivorBase;
     class Casper_Case : Container_Base {};
 
     // Adds the Case slot to the existing vanilla SurvivorBase class.
