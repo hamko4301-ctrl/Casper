@@ -68,7 +68,7 @@ class CfgVehicles
     {
         attachments[] += {"Case"};
 
-        class InventoryEquipment : InventoryEquipment
+        class InventoryEquipment
         {
             playerSlots[] += {"Slot_Case"};
         };
