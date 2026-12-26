@@ -4,7 +4,6 @@ Binary PAA and RVMAT files are local assets and are not included in this source-
 
 ## Configured case texture/material paths
 
-- `Data/Case_mini_BaseColor.100.paa` and `Data/case_mini_BaseColor.100.rvmat`
 - `Data/Case_mini_BaseColor.200.paa` and `Data/case_mini_BaseColor.200.rvmat`
 - `Data/Case_mini_BaseColor.400.paa` and `Data/case_mini_BaseColor.400.rvmat`
 - `Data/Case_mini_BaseColor.600.paa` and `Data/case_mini_BaseColor.600.rvmat`
