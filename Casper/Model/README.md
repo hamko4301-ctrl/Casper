@@ -4,7 +4,6 @@
 
 The source repository does not contain binary models. The local addon tree must include:
 
-- `model/Casper_Case_100.p3d`
 - `model/Casper_Case_200.p3d`
 - `model/Casper_Case_400.p3d`
 - `model/Casper_Case_600.p3d`
@@ -29,7 +28,7 @@ The slot proxy resources are attachment proxy resources, not fixed visible case 
 - View Geometry: keep proxy/view-collision references required by the target DayZ build; verify in game.
 - Geometry: create closed, convex collision components with assigned mass so the player cannot walk through the shelf.
 - Fire Geometry: validate separately if needed for the final design.
-- Check all six case variants in every one of the 14 positions.
+- Check all five remaining case variants in every one of the 14 positions.
 
 ## Case model checklist
 
