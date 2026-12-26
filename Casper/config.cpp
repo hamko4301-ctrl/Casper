@@ -79,7 +79,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 200";
         descriptionShort = "Кейс Casper на 200 слотов";
-        model = "\\Casper\\model\\Casper_Case_200.p3d";
+        model = "\Casper\model\Casper_Case_200.p3d";
         weight = 0;
         itemSize[] = {2, 2};
         itemsCargoSize[] = {20, 10};
@@ -89,8 +89,8 @@ class CfgVehicles
         openable = 0;
         soundImpactType = "metal";
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"\\Casper\\Data\\Case_mini_BaseColor.200.paa"};
-        hiddenSelectionsMaterials[] = {"\\Casper\\Data\\case_mini_BaseColor.200.rvmat"};
+        hiddenSelectionsTextures[] = {"\Casper\Data\Case_mini_BaseColor.200.paa"};
+        hiddenSelectionsMaterials[] = {"\Casper\Data\case_mini_BaseColor.200.rvmat"};
         class AnimEvents
         {
             class SoundWeapon
@@ -106,7 +106,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 400";
         descriptionShort = "Кейс Casper на 400 слотов";
-        model = "\\Casper\\model\\Casper_Case_400.p3d";
+        model = "\Casper\model\Casper_Case_400.p3d";
         weight = 0;
         itemSize[] = {2, 2};
         itemsCargoSize[] = {20, 20};
@@ -116,8 +116,8 @@ class CfgVehicles
         openable = 0;
         soundImpactType = "metal";
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"\\Casper\\Data\\Case_mini_BaseColor.400.paa"};
-        hiddenSelectionsMaterials[] = {"\\Casper\\Data\\case_mini_BaseColor.400.rvmat"};
+        hiddenSelectionsTextures[] = {"\Casper\Data\Case_mini_BaseColor.400.paa"};
+        hiddenSelectionsMaterials[] = {"\Casper\Data\case_mini_BaseColor.400.rvmat"};
         class AnimEvents
         {
             class SoundWeapon
@@ -133,7 +133,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 600";
         descriptionShort = "Кейс Casper на 600 слотов";
-        model = "\\Casper\\model\\Casper_Case_600.p3d";
+        model = "\Casper\model\Casper_Case_600.p3d";
         weight = 0;
         itemSize[] = {2, 2};
         itemsCargoSize[] = {20, 30};
@@ -143,8 +143,8 @@ class CfgVehicles
         openable = 0;
         soundImpactType = "metal";
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"\\Casper\\Data\\Case_mini_BaseColor.600.paa"};
-        hiddenSelectionsMaterials[] = {"\\Casper\\Data\\case_mini_BaseColor.600.rvmat"};
+        hiddenSelectionsTextures[] = {"\Casper\Data\Case_mini_BaseColor.600.paa"};
+        hiddenSelectionsMaterials[] = {"\Casper\Data\case_mini_BaseColor.600.rvmat"};
         class AnimEvents
         {
             class SoundWeapon
@@ -160,7 +160,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 800";
         descriptionShort = "Кейс Casper на 800 слотов";
-        model = "\\Casper\\model\\Casper_Case_800.p3d";
+        model = "\Casper\model\Casper_Case_800.p3d";
         weight = 0;
         itemSize[] = {2, 2};
         itemsCargoSize[] = {20, 40};
@@ -170,8 +170,8 @@ class CfgVehicles
         openable = 0;
         soundImpactType = "metal";
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"\\Casper\\Data\\Case_mini_BaseColor.800.paa"};
-        hiddenSelectionsMaterials[] = {"\\Casper\\Data\\case_mini_BaseColor.800.rvmat"};
+        hiddenSelectionsTextures[] = {"\Casper\Data\Case_mini_BaseColor.800.paa"};
+        hiddenSelectionsMaterials[] = {"\Casper\Data\case_mini_BaseColor.800.rvmat"};
         class AnimEvents
         {
             class SoundWeapon
@@ -187,7 +187,7 @@ class CfgVehicles
         scope = 2;
         displayName = "Casper Case 1000";
         descriptionShort = "Кейс Casper на 1000 слотов";
-        model = "\\Casper\\model\\Casper_Case_1000.p3d";
+        model = "\Casper\model\Casper_Case_1000.p3d";
         weight = 0;
         itemSize[] = {2, 2};
         itemsCargoSize[] = {20, 50};
@@ -197,8 +197,8 @@ class CfgVehicles
         openable = 0;
         soundImpactType = "metal";
         hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"\\Casper\\Data\\Case_mini_BaseColor.1000.paa"};
-        hiddenSelectionsMaterials[] = {"\\Casper\\Data\\case_mini_BaseColor.1000.rvmat"};
+        hiddenSelectionsTextures[] = {"\Casper\Data\Case_mini_BaseColor.1000.paa"};
+        hiddenSelectionsMaterials[] = {"\Casper\Data\case_mini_BaseColor.1000.rvmat"};
         class AnimEvents
         {
             class SoundWeapon
