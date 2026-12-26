@@ -11,10 +11,3 @@ Binary PAA and RVMAT files are local assets and are not included in this source-
 - `Data/Case_mini_BaseColor.1000.paa` and `Data/case_mini_BaseColor.1000.rvmat`
 
 Each case has its own `camo` selection and its own PAA/RVMAT config entry. The selection must exist in the corresponding P3D.
-
-## Shelf texture/material
-
-- `Data/shelf.paa`
-- `Data/shelf.rvmat`
-
-Check exact file-name casing and verify every RVMAT texture stage points to the intended PAA. Do not substitute unrelated assets for missing source textures. Rebuild the affected P3D/PAA/RVMAT resources with DayZ Tools after local inspection.
