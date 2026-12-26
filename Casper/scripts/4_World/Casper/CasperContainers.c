@@ -1,6 +1,6 @@
 // ============================================================================
-// Casper Cases and Shelf — 4_World
-// Five case variants share behavior; the shelf supports 14 case attachments.
+// Casper Cases — 4_World
+// Five case variants share the same container behavior.
 // ============================================================================
 
 class Casper_Case : Container_Base
