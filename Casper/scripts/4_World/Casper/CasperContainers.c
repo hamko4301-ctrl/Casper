@@ -3,9 +3,9 @@
 // Five case variants share behavior; the shelf supports 14 case attachments.
 // ============================================================================
 
-class CasperCaseBase : Container_Base
+class Casper_Case : Container_Base
 {
-    void CasperCaseBase()
+    void Casper_Case()
     {
         if (g_Game && g_Game.IsServer())
             SetAllowDamage(false);
@@ -22,7 +22,7 @@ class CasperCaseBase : Container_Base
         if (!super.CanPutInCargo(parent))
             return false;
 
-        if (parent && (parent.IsInherited(CasperCaseBase) || parent.GetType() == "CasperShelf"))
+        if (parent && (parent.IsInherited(Casper_Case) || parent.GetType() == "CasperShelf"))
             return false;
 
         return true;
@@ -33,7 +33,7 @@ class CasperCaseBase : Container_Base
         if (!super.CanReceiveItemIntoCargo(item))
             return false;
 
-        if (item && (item.IsInherited(CasperCaseBase) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
+        if (item && (item.IsInherited(Casper_Case) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
             return false;
 
         return true;
@@ -44,18 +44,18 @@ class CasperCaseBase : Container_Base
         if (!super.CanLoadItemIntoCargo(item))
             return false;
 
-        if (item && (item.IsInherited(CasperCaseBase) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
+        if (item && (item.IsInherited(Casper_Case) || item.GetType() == "CasperShelf" || item.GetType() == "CasperShelfKit"))
             return false;
 
         return true;
     }
 }
 
-class Casper_200 : CasperCaseBase {};
-class Casper_400 : CasperCaseBase {};
-class Casper_600 : CasperCaseBase {};
-class Casper_800 : CasperCaseBase {};
-class Casper_1000 : CasperCaseBase {};
+class Casper_200 : Casper_Case {};
+class Casper_400 : Casper_Case {};
+class Casper_600 : Casper_Case {};
+class Casper_800 : Casper_Case {};
+class Casper_1000 : Casper_Case {};
 
 // ============================================================================
 // IN-HANDS IK — use the vanilla SmallProtectorCase grip/workspace.
@@ -122,7 +122,7 @@ class CasperShelf : Container_Base
         if (!super.CanReceiveAttachment(attachment, slotId))
             return false;
 
-        return attachment && attachment.IsInherited(CasperCaseBase);
+        return attachment && attachment.IsInherited(Casper_Case);
     }
 
     override bool CanLoadAttachment(EntityAI attachment)
@@ -130,7 +130,7 @@ class CasperShelf : Container_Base
         if (!super.CanLoadAttachment(attachment))
             return false;
 
-        return attachment && attachment.IsInherited(CasperCaseBase);
+        return attachment && attachment.IsInherited(Casper_Case);
     }
 }
 
