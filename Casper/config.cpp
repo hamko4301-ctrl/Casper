@@ -4,7 +4,6 @@ class CfgPatches
     {
         units[] =
         {
-            "Casper_100",
             "Casper_200",
             "Casper_400",
             "Casper_600",
@@ -288,64 +287,6 @@ class CfgVehicles
         class InventoryEquipment
         {
             playerSlots[] += {"Slot_Case"};
-        };
-    };
-
-    class Casper_100 : Container_Base
-    {
-        scope = 2;
-        displayName = "Casper Case 100";
-        descriptionShort = "Кейс Casper на 100 слотов";
-        model = "\Casper\model\Casper_Case_100.p3d";
-
-        weight = 0;
-        itemSize[] = {2, 2};
-        itemsCargoSize[] = {20, 5};
-
-        inventorySlot[] =
-        {
-            "Case",
-            "CasperShelfSlot01",
-            "CasperShelfSlot02",
-            "CasperShelfSlot03",
-            "CasperShelfSlot04",
-            "CasperShelfSlot05",
-            "CasperShelfSlot06",
-            "CasperShelfSlot07",
-            "CasperShelfSlot08",
-            "CasperShelfSlot09",
-            "CasperShelfSlot10",
-            "CasperShelfSlot11",
-            "CasperShelfSlot12",
-            "CasperShelfSlot13",
-            "CasperShelfSlot14"
-        };
-
-        varWetMin = 0;
-        varWetMax = 0;
-        openable = 0;
-        soundImpactType = "metal";
-
-        hiddenSelections[] = {"camo"};
-        hiddenSelectionsTextures[] = {"\Casper\Data\Case_mini_BaseColor.100.paa"};
-        hiddenSelectionsMaterials[] = {"\Casper\Data\case_mini_BaseColor.100.rvmat"};
-
-        class AnimEvents
-        {
-            class SoundWeapon
-            {
-                class drop
-                {
-                    soundSet = "ammobox_drop_SoundSet";
-                    id = 898;
-                };
-
-                class pickUpItem
-                {
-                    soundSet = "SmallProtectorCase_pickup_SoundSet";
-                    id = 797;
-                };
-            };
         };
     };
 
