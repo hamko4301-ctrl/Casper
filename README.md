@@ -4,14 +4,13 @@ Source/configuration for the Casper storage-case mod.
 
 ## Case variants
 
-- `Casper_100` — cargo grid 20×5.
 - `Casper_200` — cargo grid 20×10.
 - `Casper_400` — cargo grid 20×20.
 - `Casper_600` — cargo grid 20×30.
 - `Casper_800` — cargo grid 20×40.
 - `Casper_1000` — cargo grid 20×50.
 
-Each case has its own P3D model path, `camo` hidden selection, PAA texture and RVMAT material path in `Casper/config.cpp`.
+The five remaining cases each have their own P3D model path, `camo` hidden selection, PAA texture and RVMAT material path in `Casper/config.cpp`.
 
 ## Player slot
 
@@ -30,7 +29,7 @@ The `Case` slot is registered in `CfgSlots`, added to `SurvivorBase.attachments[
 
 `CasperShelfKit` is the portable deployment item and uses the vanilla handheld protective case model `\DZ\gear\containers\Protector_Case.p3d`. Its `projectionTypename = "CasperShelf"` makes the placement hologram display the actual shelf instead of looking for a missing `CasperShelfKitPlacing` class.
 
-The 4_World script registers the six cases and `CasperShelfKit` with the vanilla `SmallProtectorCase` in-hands workspace/IK profile (`player_main_1h.asi` + `protector_case.anm`). It uses vanilla `KitBase` placement, creates `CasperShelf` at the hologram's final position and orientation, and hides the kit so the standard deploy action consumes it. A timed `Разобрать шкаф Casper` action returns a new kit to the player's inventory, or drops it beside the shelf if the inventory is full.
+The 4_World script registers the five cases and `CasperShelfKit` with the vanilla `SmallProtectorCase` in-hands workspace/IK profile (`player_main_1h.asi` + `protector_case.anm`). It uses vanilla `KitBase` placement, creates `CasperShelf` at the hologram's final position and orientation, and hides the kit so the standard deploy action consumes it. A timed `Разобрать шкаф Casper` action returns a new kit to the player's inventory, or drops it beside the shelf if the inventory is full.
 
 ## PBO source layout
 
