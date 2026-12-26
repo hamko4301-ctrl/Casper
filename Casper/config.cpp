@@ -58,13 +58,14 @@ class CfgSlots
 
 class CfgVehicles
 {
+    class Man;
     class Inventory_Base;
     class Container_Base;
-    class SurvivorBase;
     class Casper_Case : Container_Base {};
 
-    // Extend the vanilla class instead of defining it a second time.
-    class SurvivorBase : SurvivorBase
+    // SurvivorBase is based on Man in vanilla DayZ. Reopen it with
+    // the same parent so its existing config can be extended safely.
+    class SurvivorBase : Man
     {
         attachments[] += {"Case"};
 
