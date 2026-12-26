@@ -1,8 +1,8 @@
 # Casper mod audit — 14-slot shelf implementation
 
 ## Registered items
-- Six cases: `Casper_100`, `Casper_200`, `Casper_400`, `Casper_600`, `Casper_800`, `Casper_1000`.
-- Cargo grids: 20×5, 20×10, 20×20, 20×30, 20×40 and 20×50.
+- Five cases: `Casper_200`, `Casper_400`, `Casper_600`, `Casper_800`, `Casper_1000`.
+- Cargo grids: 20×10, 20×20, 20×30, 20×40 and 20×50.
 - Portable deployment item: `CasperShelfKit`, using the vanilla `Protector_Case.p3d` handheld model and `projectionTypename = "CasperShelf"`.
 - Installed structure: `CasperShelf`.
 
@@ -14,7 +14,7 @@
 
 ## Shelf attachments
 - Shelf has 14 slots: `CasperShelfSlot01`–`CasperShelfSlot14`.
-- All six case types list all 14 slots in `inventorySlot[]`.
+- All five remaining case types list all 14 slots in `inventorySlot[]`.
 - 14 `CfgNonAIVehicles` proxy resources are registered: `slot01.p3d`–`slot14.p3d`.
 - Shelf script accepts only items inheriting from `Casper_100`.
 - Shelf cargo is disabled.
@@ -23,7 +23,7 @@
 ## Placement and dismantling
 - `CasperShelfKit` script extends vanilla `KitBase`.
 - Standard DayZ hologram placement is used.
-- The six cases and portable kit are registered with the vanilla SmallProtectorCase in-hands profile: `dz/anims/workspaces/player/player_main/player_main_1h.asi` + `dz/anims/anm/player/ik/gear/protector_case.anm`.
+- The five remaining cases and portable kit are registered with the vanilla SmallProtectorCase in-hands profile: `dz/anims/workspaces/player/player_main/player_main_1h.asi` + `dz/anims/anm/player/ik/gear/protector_case.anm`.
 - Placement creates `CasperShelf` at the final placement position and orientation.
 - A custom timed action dismantles only an empty shelf.
 - Dismantling returns a kit to inventory, with a ground fallback if inventory space is unavailable.
@@ -37,7 +37,7 @@
 - Temperature protection for stored items is not implemented.
 
 ## Verification status
-- Static source checks performed: bracket balance, six case config classes, 14 slot declarations, 14 proxy registrations, per-case slot arrays, character inventory slot registration and custom action registration.
+- Static source checks performed: bracket balance, five case config classes, 14 slot declarations, 14 proxy registrations, per-case slot arrays, character inventory slot registration and custom action registration.
 - Not compiled with DayZ Tools.
 - Not tested on a running DayZ client/server.
 - Binary P3D/PAA/RVMAT assets are not included in this repository; local model paths, proxy references, selections, materials, Geometry and View Geometry still require validation.
