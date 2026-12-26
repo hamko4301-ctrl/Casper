@@ -277,6 +277,7 @@ class CfgVehicles
 {
     class Inventory_Base;
     class Container_Base;
+    class Casper_Case : Container_Base {};
 
     // Adds the Case slot to the existing vanilla SurvivorBase class.
     // No character proxy is registered, so the case stays invisible on the body.
@@ -290,7 +291,7 @@ class CfgVehicles
         };
     };
 
-    class Casper_200 : Container_Base
+    class Casper_200 : Casper_Case
     {
         scope = 2;
         displayName = "Casper Case 200";
@@ -348,7 +349,7 @@ class CfgVehicles
         };
     };
 
-    class Casper_400 : Container_Base
+    class Casper_400 : Casper_Case
     {
         scope = 2;
         displayName = "Casper Case 400";
@@ -406,7 +407,7 @@ class CfgVehicles
         };
     };
 
-    class Casper_600 : Container_Base
+    class Casper_600 : Casper_Case
     {
         scope = 2;
         displayName = "Casper Case 600";
@@ -464,7 +465,7 @@ class CfgVehicles
         };
     };
 
-    class Casper_800 : Container_Base
+    class Casper_800 : Casper_Case
     {
         scope = 2;
         displayName = "Casper Case 800";
@@ -522,7 +523,7 @@ class CfgVehicles
         };
     };
 
-    class Casper_1000 : Container_Base
+    class Casper_1000 : Casper_Case
     {
         scope = 2;
         displayName = "Casper Case 1000";
