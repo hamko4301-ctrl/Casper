@@ -5,6 +5,6 @@ logoSmall = "";
 logoOver = "";
 tooltip = "Casper Cases";
 tooltipOwned = "Casper Cases";
-overview = "Casper storage cases and a two-slot display shelf.";
+overview = "Casper storage cases.";
 author = "";
 overviewPicture = "";
