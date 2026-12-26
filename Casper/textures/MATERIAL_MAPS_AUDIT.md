@@ -53,3 +53,16 @@ Until those checks pass, changing the active RVMAT files could produce incorrect
 No active `config.cpp` or RVMAT file was modified by this audit. The original BaseColor setup remains intact, and all four additional PAA files remain in the project for later conversion and validation.
 
 This is a static repository/material audit only. It does not claim that the materials have been compiled or tested in-game.
+
+## Binary header inspection (2026-12-26)
+
+The four additional PAA files were fetched from the current default branch and their PAA headers were inspected without changing the files. Each reports:
+
+- PAA image type: `0xFF01` (DXT1)
+- First mipmap dimensions: `4096 × 4096`
+- The first-mipmap width field has the high-bit compression flag set; the stored first-mipmap payload size differs by file.
+- The files contain the same three header tags (`CGVA`, `CXAM`, `SFFO`).
+
+This is header-level evidence only. It does **not** establish the actual RGB values, normal-vector encoding, channel packing, visual appearance, or whether DXT1 is appropriate for each intended map. In particular, the filenames `Normal`, `Metallic`, and `Roughness` are not proof of DayZ-compatible _NOHQ or _SMDI content. Those properties still require decoding/export with TexView 2 (or an equivalent verified PAA decoder) and inspecting the source pixels. The PAA format documentation describes the container and mipmaps, while Bohemia's TexView 2 documentation describes supported conversion/export workflows.
+
+No active RVMAT or config file was changed as a result of this header inspection. The four additional maps remain unconnected until their pixel content can be verified and any required conversion can be performed with a real PAA-capable tool.
